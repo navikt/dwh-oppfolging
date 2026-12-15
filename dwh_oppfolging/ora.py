@@ -1,8 +1,8 @@
 from contextlib import asynccontextmanager
 from typing import Any
 from datetime import datetime
-from collections.abc import AsyncIterable, AsyncIterator, Iterable
-from itertools import batched
+from collections.abc import AsyncIterable, Iterable
+from dwh_oppfolging.batch import async_batched
 from oracledb import (
     connect_async, AsyncConnection, is_simple_sql_name, is_qualified_sql_name,
     AsyncCursor, DB_TYPE_TIMESTAMP, DB_TYPE_TIMESTAMP_TZ
@@ -11,31 +11,6 @@ from dwh_oppfolging.secret import get_json_secret
 
 
 Rows = Iterable[dict[str, Any]] | AsyncIterable[dict[str, Any]]
-
-
-async def _asyncbatched(rows: AsyncIterable[dict[str, Any]], size: int) -> AsyncIterator[list[dict[str, Any]]]:
-    buf: list[dict[str, Any]] = []
-    async for row in rows:
-        buf.append(row)
-        if len(buf) >= size:
-            yield buf
-            buf = []
-    if buf:
-        yield buf
-
-
-async def _chunks(rows: Rows, size: int) -> AsyncIterator[list[dict[str, Any]]]:
-    """Yields lists of at most `size` rows from a sync or async iterable.
-    
-    NOTE: as lists because there is no documented tuple support in executemany
-    """
-    assert size > 0
-    if isinstance(rows, AsyncIterable):
-        async for batch in _asyncbatched(rows, size):
-            yield batch
-    else:
-        for batch in batched(rows, size):
-            yield list(batch)
 
 
 def _fix_timestamp_inputtypehandler(cur: AsyncCursor, val, arrsize: int):
@@ -86,7 +61,7 @@ async def create_oracle_connection(secret_id: str, user: str, proxy: bool = Fals
         yield con
 
 
-async def insert_rows(
+async def insert_ora_rows(
     con: AsyncConnection,
     rows: Rows,
     table: str,
@@ -103,7 +78,7 @@ async def insert_rows(
     async with con.cursor() as cur:
         sql: str | None = None
         sizes: dict[str, Any] = {}
-        async for chunk in _chunks(rows, batch_size):
+        async for chunk in async_batched(rows, batch_size):
             if sql is None:
                 sql, sizes = await _get_insert_spec(cur, chunk[0], table)
             cur.setinputsizes(**sizes)

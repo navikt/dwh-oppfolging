@@ -38,6 +38,3 @@ async def get_json_secret(secret_id: str, version: str = "latest") -> Secret[dic
     if not isinstance(parsed, dict):
         raise TypeError(f"Expected a JSON Object (dict) in secret {secret_id}")
     return Secret(parsed)
-
-
-

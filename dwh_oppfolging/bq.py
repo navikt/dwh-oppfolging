@@ -24,12 +24,12 @@ async def read_bq_rows(
     client: Client,
     query: str,
     config: QueryJobConfig | None = None,
-    batch_size: int = 100,
+    page_size: int = 1000,
 ) -> AsyncIterator[dict[str, Any]]:
     """"""
-    if batch_size < 1:
+    if page_size < 1:
         raise ValueError("batch size must be at least 1")
-    result = await to_thread(client.query_and_wait, query, job_config=config, page_size=batch_size)
+    result = await to_thread(client.query_and_wait, query, job_config=config, page_size=page_size)
     pages = iter(result.pages)
     while (page := await to_thread(next, pages, None)) is not None:
         for row in page:
