@@ -11,9 +11,11 @@ pytestmark = pytest.mark.network
 def test_non_existing_unit():
     enhet_api = api('Enhet', datetime.now())
     with pytest.raises(UnitHasNoUpdatesError):
-        enhet_api.get_unit_as_row("000000000", True, False)
+        # it looks for updates before the unit details
+        enhet_api.get_unit_as_row("000000000")
     with pytest.raises(UnitNotFoundError):
-        enhet_api.get_unit_as_row("000000000", False, True)
+        # so if we fake the updates it will fail to find unit details
+        enhet_api.get_unit_as_row("000000000", True, False)
 
 
 def test_get_existing_unit():

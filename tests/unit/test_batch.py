@@ -1,9 +1,10 @@
 import asyncio
 from collections.abc import AsyncGenerator
-
 import pytest
-
 from dwh_oppfolging.batch import async_batched
+
+
+pytestmark = pytest.mark.unit
 
 
 async def async_source(values):

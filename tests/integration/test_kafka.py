@@ -4,7 +4,6 @@ from collections.abc import Callable
 from datetime import date
 from typing import cast
 from uuid import uuid4
-
 import pytest
 from confluent_kafka import Producer
 from confluent_kafka.admin import AdminClient
@@ -17,7 +16,6 @@ from testcontainers.community.kafka import KafkaContainer
 from testcontainers.core.container import DockerContainer
 from testcontainers.core.network import Network
 from testcontainers.core.wait_strategies import HttpWaitStrategy
-
 from dwh_oppfolging.kafka import (
     KafkaConfig,
     create_confluent_avro_deserializer,

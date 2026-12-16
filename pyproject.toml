@@ -58,8 +58,8 @@ typeCheckingMode = "standard"
 addopts = "--doctest-modules"
 markers = [
     "network: Requires internet access to live external service",
-    "bigquery: BigQuery helper tests",
-    "testcontainer: Requires container engines"
+    "testcontainer: Requires container engines",
+    "unit: Unit tests which can be ran without network or testcontainer",
 ]
 
 [tool.mypy]

@@ -1,10 +1,8 @@
 import asyncio
 from datetime import datetime, timedelta, timezone
-
 import oracledb
 import pytest
 from testcontainers.community.oracle import OracleDbContainer
-
 from dwh_oppfolging.ora import _fix_timestamp_inputtypehandler, insert_ora_rows
 
 

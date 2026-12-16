@@ -9,12 +9,14 @@ on:
     paths:
       - dwh_oppfolging/**
       - pyproject.toml
+      - tests/unit/**
   pull_request:
     branches:
       - main
     paths:
       - dwh_oppfolging/**
       - pyproject.toml
+      - tests/unit/**
 
 jobs:
   install_lint_and_test:
@@ -33,4 +35,4 @@ jobs:
           python-version: "3.12"
           version: ">=0.13.4"
       - run: uv sync --frozen
-      - run: uv run pytest dwh_oppfolging
+      - run: uv run pytest dwh_oppfolging tests/unit

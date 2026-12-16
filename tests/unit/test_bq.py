@@ -7,7 +7,7 @@ import pytest
 from dwh_oppfolging import bq
 
 
-pytestmark = pytest.mark.bigquery
+pytestmark = pytest.mark.unit
 
 
 @pytest.mark.parametrize("raise_in_body", [False, True])
