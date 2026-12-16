@@ -7,35 +7,10 @@ import json
 import re
 import pendulum.parser
 from pendulum.datetime import DateTime as PendulumDateTime
-from typing import Iterable, Mapping
+from typing import Mapping
 
 
-def batch_it(it: Iterable, n: int) -> Iterable:
-    """Batch the output of an iterable (for example: a generator with yield only)
-        i.e. returning another iterator which yields batches
-    
-    params:
-        - it: an iterator
-        - n: batch size integer >= 1
-        - container: list or tuple (default: list)
-
-    yields:
-        list (or tuple) of iterator's output, of at most size n
-
-    example:
-    >>> list(batch_it(range(4), n=3))
-    [[0, 1, 2], [3]]
-    """
-    batch = []
-    for x in it:
-        batch.append(x)
-        if len(batch) >= n:
-            yield batch
-            batch = []
-    if len(batch) > 0:
-        yield batch
-
-
+# TODO: consider removal of find_in_dict if unused
 def find_in_dict(mapping: Mapping, path: list, raise_on_missing: bool = False) -> Any | None:
     """
     recursively searches for value at path in dict
@@ -182,6 +157,19 @@ def string_to_naive_utc0_datetime(
     '2022-05-05T00:00:00'
     >>> string_to_naive_utc0_datetime("1900-01-01").isoformat()
     '1900-01-01T00:00:00'
+    
+    naive utc0 and naive norwegian disagree:
+    winter time:
+    >>> x = "2026-01-01T12:00:00Z"
+    >>> diff = string_to_naive_norwegian_datetime(x) - string_to_naive_utc0_datetime(x)
+    >>> diff.in_hours()
+    1
+
+    summer time:
+    >>> x = "2026-07-01T12:00:00Z"
+    >>> diff = string_to_naive_norwegian_datetime(x) - string_to_naive_utc0_datetime(x)
+    >>> diff.in_hours()
+    2
     """
     pdl_dt = pendulum.parser.parse(string)
     assert isinstance(pdl_dt, PendulumDateTime)

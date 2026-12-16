@@ -23,7 +23,6 @@ dependencies = [
     "plotly==6.6.0",
     "numpy==2.4.6",
     "paramiko==5.1.0",
-    "certifi>=2026.10.23",
     "flyte==2.14.1",
     "flyteplugins-dbt==2.14.0",
     "nav-union==0.2.1",
@@ -42,6 +41,7 @@ dev = [
 [tool.uv]
 default-groups = "all"
 exclude-dependencies = ["dbt-core-experimental-parser"] # problem i dbt-core 1.12+
+override-dependencies = ["certifi>=2026.10.23"] # bad certificates
 
 [tool.uv.build-backend]
 module-name = ["dwh_oppfolging"]
@@ -55,8 +55,12 @@ build-backend = "uv_build"
 typeCheckingMode = "standard"
 
 [tool.pytest.ini_options]
-addopts = "--doctest-modules --ignore=examples --ignore=tests/wip"
-markers = ["local"]
+addopts = "--doctest-modules"
+markers = [
+    "network: Requires internet access to live external service",
+    "bigquery: BigQuery helper tests",
+    "testcontainer: Requires container engines"
+]
 
 [tool.mypy]
 files = "dwh_oppfolging"

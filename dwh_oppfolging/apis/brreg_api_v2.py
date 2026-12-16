@@ -7,7 +7,7 @@ import gzip
 import requests # type: ignore
 import ijson # type: ignore
 from io import BytesIO
-from dwh_oppfolging.transforms.functions import (
+from dwh_oppfolging.transforms import (
     json_to_string,
     string_to_sha256_hash,
     string_to_naive_norwegian_datetime,

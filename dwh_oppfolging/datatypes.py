@@ -6,8 +6,7 @@ from functools import reduce
 from typing import Callable, Any, Type, Mapping
 from datetime import datetime
 from yaml import safe_load
-from dwh_oppfolging.transforms.functions import (
-    find_in_dict,
+from dwh_oppfolging.transforms import (
     string_to_naive_norwegian_datetime,
     epoch_to_naive_utc0_datetime,
     string_to_code,

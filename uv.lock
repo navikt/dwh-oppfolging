@@ -3,6 +3,7 @@ revision = 5
 requires-python = "==3.12.*"
 
 [manifest]
+overrides = [{ name = "certifi", specifier = ">=2026.10.23" }]
 excludes = ["dbt-core-experimental-parser"]
 
 [[package]]
@@ -553,11 +554,10 @@ wheels = [
 
 [[package]]
 name = "dwh-oppfolging"
-version = "1.0.0a1"
+version = "1.0.0a3"
 source = { editable = "." }
 default-groups = "all"
 dependencies = [
-    { name = "certifi" },
     { name = "confluent-kafka", extra = ["avro", "json", "schemaregistry"] },
     { name = "dbt-oracle" },
     { name = "fastavro" },
@@ -588,7 +588,6 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "certifi", specifier = ">=2026.10.23" },
     { name = "confluent-kafka", extras = ["avro", "json", "schemaregistry"], specifier = "==2.16.0" },
     { name = "dbt-oracle", specifier = "==1.12.0" },
     { name = "fastavro", specifier = "==1.12.2" },

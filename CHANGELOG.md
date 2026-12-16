@@ -1,4 +1,8 @@
 # Changelog
+### 1.0.0a
+  - replaced sync interfaces for bigquery, oracle, kafka, gsm, airflow etc. and replaced with async versions.
+  - reorganized transforms and replaced batch_it with async_batched
+  - rewrote tests
 ### 0.2.4
   - bump pendulum, google-cloud-secret-manager, pydantic and transitive pyasn1
   - excluded dbt experimental parser until issue [15670](https://github.com/dbt-labs/dbt/issues/15670) is fixed

@@ -28,7 +28,7 @@ async def read_bq_rows(
 ) -> AsyncIterator[dict[str, Any]]:
     """"""
     if page_size < 1:
-        raise ValueError("batch size must be at least 1")
+        raise ValueError("page size must be at least 1")
     result = await to_thread(client.query_and_wait, query, job_config=config, page_size=page_size)
     pages = iter(result.pages)
     while (page := await to_thread(next, pages, None)) is not None:

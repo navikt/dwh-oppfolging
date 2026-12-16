@@ -6,6 +6,12 @@ async def async_batched[T](data: Iterable[T] | AsyncIterable[T], size: int) -> A
 
     Yield a partial batch before re-raising a source error on the next iteration.
     Cancellation and generator closure do not flush a partial batch.
+
+    >>> import asyncio
+    >>> async def example():
+    ...     return [batch async for batch in async_batched(range(4), size=3)]
+    >>> asyncio.run(example())
+    [[0, 1, 2], [3]]
     """
     if size < 1:
         raise ValueError("size must be at least 1")

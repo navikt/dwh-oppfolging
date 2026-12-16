@@ -13,12 +13,11 @@ import json
 import struct
 from contextlib import asynccontextmanager
 from dwh_oppfolging.secret import get_json_secret
+from dwh_oppfolging.transforms import bytes_to_sha256_hash, bytes_to_string
 
 
 _CONFLUENT_MAGIC_BYTE = 0
 _CONFLUENT_HEADER_SIZE = 5 # 0 xxxx m..., x:schema id byte, m:message byte
-# _CONFLUENT_SUBJECT_NOT_FOUND = 40401 # in case we need the find all schemas feature again
-# _CONFLUENT_VERSION_NOT_FOUND = 40402
 
 
 class KafkaConfig(NamedTuple):
@@ -61,7 +60,7 @@ async def create_kafka_config(
 
 
 def deserialize_str(data: bytes):
-    return data.decode("utf-8")
+    return bytes_to_string(data)
 
 
 def deserialize_json(data: bytes):
@@ -81,6 +80,15 @@ def _extract_confluent_schema_id(data: bytes):
 def deserialize_confluent_json(data: bytes):
     schema_id = _extract_confluent_schema_id(data)
     return deserialize_json(data[_CONFLUENT_HEADER_SIZE:]), schema_id
+
+
+def hash_message(message: Message, skip_confluence_header: bool = False):
+    value = message.value()
+    if not value:
+        return None
+    if skip_confluence_header:
+        return bytes_to_sha256_hash(value[_CONFLUENT_HEADER_SIZE:])
+    return bytes_to_sha256_hash(value)
 
 
 @asynccontextmanager
