@@ -85,7 +85,7 @@ def avro_config(kafka_config, schema_registry_url):
     )
 
 
-@pytest.fixture
+@pytest.fixture(scope="module")
 def create_topic(kafka_config):
     def create(partitions=3, config=None):
         topic = f"test-{uuid4().hex}"
@@ -100,7 +100,7 @@ def create_topic(kafka_config):
     return create
 
 
-@pytest.fixture
+@pytest.fixture(scope="module")
 def produce_messages(kafka_config):
     def produce(topic, messages):
         producer = Producer(
@@ -122,7 +122,7 @@ def produce_messages(kafka_config):
     return produce
 
 
-@pytest.fixture
+@pytest.fixture(scope="module")
 def populated_topic(create_topic, produce_messages):
     topic = create_topic()
     produce_messages(
