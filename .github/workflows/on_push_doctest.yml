@@ -17,11 +17,10 @@ on:
       - dwh_oppfolging/**
       - pyproject.toml
       - tests/unit/**
-
 jobs:
   install_lint_and_test:
-    runs-on: 
-      ubuntu-latest
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -35,4 +34,5 @@ jobs:
           python-version: "3.12"
           version: ">=0.13.4"
       - run: uv sync --frozen
-      - run: uv run pytest dwh_oppfolging tests/unit
+      - run: uv run pytest dwh_oppfolging tests/unit -m "not network"
+

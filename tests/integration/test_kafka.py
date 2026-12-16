@@ -37,6 +37,7 @@ def network():
 def kafka(network):
     container = KafkaContainer("confluentinc/cp-kafka:7.6.0")
     container.with_network(network).with_network_aliases("kafka")
+    container.ports[str(container.port)] = ("127.0.0.1", None)  # pyright: ignore[reportArgumentType]
     with container:
         yield container
 
@@ -61,13 +62,13 @@ def kafka_config(kafka):
 def schema_registry_url(network, kafka):
     container = DockerContainer("confluentinc/cp-schema-registry:7.6.0")
     container.with_network(network).with_network_aliases("schema-registry")
-    container.with_exposed_ports(8081)
     container.with_env("SCHEMA_REGISTRY_HOST_NAME", "schema-registry")
     container.with_env("SCHEMA_REGISTRY_LISTENERS", "http://0.0.0.0:8081")
     container.with_env(
         "SCHEMA_REGISTRY_KAFKASTORE_BOOTSTRAP_SERVERS", "PLAINTEXT://kafka:9092"
     )
     container.with_env("SCHEMA_REGISTRY_KAFKASTORE_TOPIC_REPLICATION_FACTOR", "1")
+    container.ports["8081"] = ("127.0.0.1", None)  # pyright: ignore[reportArgumentType]
     with container:
         HttpWaitStrategy(8081, "/subjects").for_status_code(200).with_startup_timeout(
             120

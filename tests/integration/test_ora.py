@@ -11,15 +11,18 @@ pytestmark = pytest.mark.testcontainer
 
 @pytest.fixture(scope="module")
 def oracle():
-    with OracleDbContainer(
+    container = OracleDbContainer(
         username="testuser",
         password="testpassword",
         dbname="FREEPDB1",
-    ) as container:
+    )
+    container.ports[str(container.port)] = ("127.0.0.1", None)  # pyright: ignore[reportArgumentType]
+
+    with container:
         connection_kwargs = {
             "user": "testuser",
             "password": "testpassword",
-            "host": container.get_container_host_ip(),
+            "host": "127.0.0.1",
             "port": int(container.get_exposed_port(container.port)),
             "service_name": "FREEPDB1",
         }
